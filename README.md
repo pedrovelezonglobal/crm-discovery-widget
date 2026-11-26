@@ -4,13 +4,17 @@ Widget de Zoho CRM para diagnosticar ecommerce. Cada lead guarda **un documento 
 
 Incluye las 57 preguntas y 12 dimensiones del prototipo, modo junta y resumen consultivo. No requiere backend propio ni una base de datos adicional.
 
-## Versión temporal en GitHub Pages (sin almacenamiento)
+## Versión temporal en GitHub Pages (guardado en el navegador)
 
-Mientras se instala el widget en CRM, la app se publica en GitHub Pages desde `app/index.html`. En ese modo **no se guarda nada**: ni en CRM, ni en `localStorage`, ni en un servidor. Todo vive en la pestaña y se pierde al cerrarla.
+Mientras se instala el widget en CRM, la app se publica en GitHub Pages desde `app/index.html`: <https://pedrovelezonglobal.github.io/crm-discovery-widget/>. En ese modo los diagnósticos se guardan **solo en el `localStorage` de ese navegador** (clave `onglobal.discovery.v1`). No hay servidor ni CRM: otro equipo, otro navegador, una ventana privada o borrar los datos del sitio no los ve o los pierde. Es un puente hasta integrar un almacenamiento formal.
 
-- **+ Nuevo diagnóstico**: captura empresa, contacto, sector, consultor y contexto.
-- **Copiar JSON / Descargar JSON**: exporta el diagnóstico abierto. El indicador muestra “Sin exportar” mientras haya cambios no copiados, y el navegador avisa al cerrar.
-- **Importar JSON**: pega o elige un JSON exportado (o el contenido de un `Discovery_JSON`) para continuar.
+- **+ Nuevo diagnóstico**: captura empresa, contacto, sector, consultor y contexto. Cada cambio se guarda en el navegador a los 0.3 s (“✓ Guardado en este navegador”).
+- **Copiar JSON / Descargar JSON**: exporta el diagnóstico abierto.
+- **Exportar todos**: descarga un paquete (`onglobal.discovery-export-bundle`) con todos los diagnósticos del navegador. Úsalo como respaldo.
+- **Importar JSON**: pega o elige un export individual, un paquete o el contenido de un `Discovery_JSON`. Si el diagnóstico ya existe (mismo `record.id`), se reemplaza.
+- **Eliminar**: borra el diagnóstico abierto de este navegador, previa confirmación.
+
+Si el navegador bloquea `localStorage` o los datos guardados no se pueden leer, la página trabaja solo en memoria, avisa y **no sobrescribe** lo que había.
 
 El JSON exportado está pensado para que una IA lo lea después:
 
@@ -30,7 +34,7 @@ El JSON exportado está pensado para que una IA lo lea después:
 
 Repositorio local: `~/Code/OnGlobal/crm-discovery-widget`. Dentro de `~/Code/OnGlobal/`, git y `gh` usan la identidad de OnGlobal (`~/Code/OnGlobal/.gitconfig` y `.envrc`).
 
-- `app/index.html`: versión de GitHub Pages, sin almacenamiento (`js/local.js`, `js/local-ui.js`).
+- `app/index.html`: versión de GitHub Pages con guardado en localStorage (`js/local.js`, `js/local-ui.js`).
 - `app/widget.html`: entrada de producción para Zoho CRM.
 - `dist/onglobal-discovery-widget.zip`: paquete validado y generado con el CLI oficial de Zoho.
 - `app/demo.html`: demostración con dos leads ficticios y SDK simulado; no conecta con CRM y reinicia al recargar.

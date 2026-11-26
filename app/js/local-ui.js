@@ -1,4 +1,4 @@
-/* Controles del modo GitHub Pages (index.html). Se carga después de app.js y usa su estado global. */
+/* Controles del modo GitHub Pages (index.html): guardado en localStorage + exportar/importar JSON. Se carga después de app.js y usa su estado global. */
 (function(){
 'use strict';
 function exportText(){if(!session){toast('Primero crea o importa un diagnóstico.');return null;}try{const lead=repository.records.get(session.client.id);return JSON.stringify(DiscoveryLocal.exportDocument(lead,session.draft()),null,2);}catch(e){toast(e.message);return null;}}
@@ -13,8 +13,11 @@ const originalShow=showDialog;showDialog=function(isNew=false){$('#dialog-title'
 $('#copy-json').onclick=copyJSON;
 $('#download-json').onclick=downloadJSON;
 $('#import-json').onclick=openImport;
+$('#export-all').onclick=()=>{if(!repository?.records.size){toast('No hay diagnósticos para exportar.');return;}try{const items=[...repository.records.values()].map(lead=>DiscoveryLocal.exportDocument(lead,session?.client.id===lead.id?session.draft():DiscoveryModel.parse(lead.Discovery_JSON||'',lead.id)));download(`onglobal-discovery-todos-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(DiscoveryLocal.exportBundle(items),null,2),'application/json');markExported(`${items.length} diagnóstico(s) exportados.`);}catch(e){toast(e.message);}};
+globalThis.deleteLocal=async function(){const c=current();if(!c)return;if(!confirm(`¿Eliminar “${c.name}” de este navegador? No se puede deshacer. Descarga el JSON antes si lo necesitas.`))return;try{session?.dispose();session=null;repository.remove(c.id);db.clients=db.clients.filter(x=>x.id!==c.id);activeId=null;toast('Diagnóstico eliminado de este navegador.');await loadLeads();}catch(e){toast(e.message);}};
 $('#cancel-import').onclick=()=>$('#import-dialog').close();
 $('#import-file').onchange=async e=>{const f=e.target.files[0];if(f)$('#import-text').value=await f.text();};
-$('#import-form').onsubmit=async e=>{e.preventDefault();try{const id=repository.import($('#import-text').value);$('#import-dialog').close();await selectLead(id,{reload:session?.client.id===id});if(session?.client.id!==id)return;unexported=false;updateSync();toast('JSON importado. Recuerda exportarlo de nuevo al terminar.');}catch(err){$('#import-error').textContent=err.message;}};
-initializeCRM({});
+$('#import-form').onsubmit=async e=>{e.preventDefault();try{const ids=repository.import($('#import-text').value),id=ids[0];$('#import-dialog').close();await loadLeads(session?.client.id);await selectLead(id,{reload:session?.client.id===id});if(session?.client.id!==id)return;unexported=false;updateSync();toast(ids.length>1?`${ids.length} diagnósticos importados.`:'JSON importado.');}catch(err){$('#import-error').textContent=err.message;}};
+const baseRenderClients=renderClients;renderClients=function(){baseRenderClients();if(repository&&!loadingList){const n=repository.records.size;$('#list-status').textContent=repository.persistent?`${n.toLocaleString('es')} diagnóstico${n===1?'':'s'} guardado${n===1?'':'s'} en este navegador.`:'Nada se guarda. Exporta el JSON antes de cerrar.';}};
+initializeCRM({}).then(()=>{if(repository?.loadError){$('#storage-warning').textContent=repository.loadError.message;$('#storage-warning').hidden=false;}});
 })();
