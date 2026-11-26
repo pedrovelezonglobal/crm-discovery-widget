@@ -14,7 +14,7 @@ if not zet:
 (root / 'dist').mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(prefix='onglobal-discovery-', dir=root / '.packaging') as temporary:
     build = Path(temporary)
-    shutil.copytree(root / 'app', build / 'app', ignore=shutil.ignore_patterns('demo.html', 'demo.js'))
+    shutil.copytree(root / 'app', build / 'app', ignore=shutil.ignore_patterns('demo.html', 'demo.js', 'index.html', 'local.js', 'local-ui.js'))
     shutil.copy2(root / 'plugin-manifest.json', build / 'plugin-manifest.json')
     env = dict(os.environ, NO_UPDATE_NOTIFIER='1')
     subprocess.run([zet, 'validate'], cwd=build, env=env, check=True)
@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory(prefix='onglobal-discovery-', dir=root / '.pack
         names = archive.namelist()
         if archive.testzip() is not None:
             raise SystemExit('Corrupt package.')
-        if 'app/widget.html' not in names or any('demo' in name for name in names):
+        if 'app/widget.html' not in names or any('demo' in name or 'local' in name or name.endswith('index.html') for name in names):
             raise SystemExit('Unexpected package structure or demo included.')
     target = root / 'dist' / 'onglobal-discovery-widget.zip'
     shutil.copy2(archives[0], target)

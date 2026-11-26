@@ -2,12 +2,35 @@
 
 Widget de Zoho CRM para diagnosticar ecommerce. Cada lead guarda **un documento JSON versionado en `Leads.Discovery_JSON`**. El campo de CRM es la fuente persistente; el navegador conserva únicamente el borrador de la sesión en memoria.
 
-Incluye las 57 preguntas y 12 dimensiones del prototipo, modo junta, resumen consultivo y una vista del JSON exacto. No requiere backend propio ni una base de datos adicional.
+Incluye las 57 preguntas y 12 dimensiones del prototipo, modo junta y resumen consultivo. No requiere backend propio ni una base de datos adicional.
+
+## Versión temporal en GitHub Pages (sin almacenamiento)
+
+Mientras se instala el widget en CRM, la app se publica en GitHub Pages desde `app/index.html`. En ese modo **no se guarda nada**: ni en CRM, ni en `localStorage`, ni en un servidor. Todo vive en la pestaña y se pierde al cerrarla.
+
+- **+ Nuevo diagnóstico**: captura empresa, contacto, sector, consultor y contexto.
+- **Copiar JSON / Descargar JSON**: exporta el diagnóstico abierto. El indicador muestra “Sin exportar” mientras haya cambios no copiados, y el navegador avisa al cerrar.
+- **Importar JSON**: pega o elige un JSON exportado (o el contenido de un `Discovery_JSON`) para continuar.
+
+El JSON exportado está pensado para que una IA lo lea después:
+
+```json
+{
+  "format": "onglobal.discovery-export",
+  "exportVersion": 1,
+  "lead": { "company": "…", "contact": "…", "email": "…", "sector": "…", "website": "…" },
+  "document": { "…": "documento Discovery_JSON con el contrato de abajo" },
+  "readable": [{ "id": "model", "dimension": "Negocio y objetivos", "question": "¿A quién le vende el negocio?", "current": "B2C · consumidor final", "desired": "B2B + B2C", "priority": "must_have", "evidence": "client_statement", "notes": "" }]
+}
+```
+
+`document` se puede guardar tal cual en `Leads.Discovery_JSON` cuando el widget esté en CRM. El workflow `.github/workflows/pages.yml` publica en cada push a `main` solo los archivos del modo Pages (no el widget de Zoho, la demo ni el standalone). Vista local: `npm run preview` y abre `http://127.0.0.1:8766/app/index.html`.
 
 ## Ubicación y entregables
 
-Repositorio local: `/Users/pvelez/Code/OnGlobal`.
+Repositorio local: `~/Code/OnGlobal/crm-discovery-widget`. Dentro de `~/Code/OnGlobal/`, git y `gh` usan la identidad de OnGlobal (`~/Code/OnGlobal/.gitconfig` y `.envrc`).
 
+- `app/index.html`: versión de GitHub Pages, sin almacenamiento (`js/local.js`, `js/local-ui.js`).
 - `app/widget.html`: entrada de producción para Zoho CRM.
 - `dist/onglobal-discovery-widget.zip`: paquete validado y generado con el CLI oficial de Zoho.
 - `app/demo.html`: demostración con dos leads ficticios y SDK simulado; no conecta con CRM y reinicia al recargar.
@@ -93,9 +116,9 @@ El campo multilínea grande de Zoho admite hasta **32,000 caracteres**. El widge
 
 Un campo vacío (`null` o cadena vacía) inicia un diagnóstico. Un campo ausente, JSON malformado, una versión incompatible, una pregunta desconocida o un ID de otro lead **no se convierten en un diagnóstico vacío**. Se bloquea la edición y se permite exportar el original cuando se recibió.
 
-Los cambios se agrupan y se guardan secuencialmente. Si escribes mientras hay una petición en curso, esa edición se guarda en la siguiente revisión. Al cambiar de lead, primero se intenta guardar; si falla, se conserva el lead actual y el borrador. Después de un error no hay reintentos automáticos indefinidos: corrige el problema y pulsa Guardar, o exporta y recarga.
+Los cambios se agrupan y se guardan secuencialmente. Si escribes mientras hay una petición en curso, esa edición se guarda en la siguiente revisión. Al cambiar de lead, primero se intenta guardar; si falla, se conserva el lead actual y el borrador. Después de un error no hay reintentos automáticos indefinidos: corrige el problema y pulsa Guardar, o descarga el borrador desde el aviso de error y recarga.
 
-No se persisten leads ni credenciales en `localStorage`. Un cierre abrupto puede perder un borrador aún no confirmado; espera el indicador o exporta el JSON. El navegador intenta avisar de cambios pendientes, aunque un CRM puede desmontar un iframe sin mostrar ese aviso.
+No se persisten leads ni credenciales en `localStorage`. Un cierre abrupto puede perder un borrador aún no confirmado; espera el indicador de guardado. El navegador intenta avisar de cambios pendientes, aunque un CRM puede desmontar un iframe sin mostrar ese aviso.
 
 ## Edición simultánea
 
