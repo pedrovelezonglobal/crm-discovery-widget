@@ -1,0 +1,18 @@
+@font-face{font-family:"Reddit Sans";font-style:normal;font-weight:200 900;font-display:swap;src:url("../assets/reddit-sans-latin.woff2") format("woff2")}
+@font-face{font-family:Raleway;font-style:normal;font-weight:100 900;font-display:swap;src:url("../assets/raleway-latin.woff2") format("woff2")}
+:root{--brand:#00c4b3;--ink:#233344;--nav:#101820;--bg:#f8f8f8;--soft:#e6f7f4}
+body{font-family:"Reddit Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Reddit Sans",sans-serif}h1{font-weight:500}h2{font-weight:550}
+button,.eyebrow,.brand-sub{font-family:Raleway,"Reddit Sans",sans-serif}
+.brand{padding:0 8px}.brand img{display:block;width:196px;max-width:100%;height:auto;aspect-ratio:3/1;object-fit:contain}
+.brand-sub{margin:12px 10px 27px;color:#9db5b8;letter-spacing:2px;font-size:11px}
+.primary{background:var(--brand);color:var(--nav);border-color:var(--brand);font-weight:700}
+.primary:hover{background:#00ad9e;border-color:#00ad9e;color:#101820}
+.client-button.active .avatar{background:var(--brand);color:#101820}
+.progress-track span{background:var(--brand)}
+.dimension-button.active{box-shadow:inset 3px 0 0 var(--brand)}
+.sidebar .eyebrow{font-size:11px;line-height:1.6;color:#aec3c5}
+.save-status{color:#00796f}.tabs button.active{border-color:var(--brand)}
+.badge{font-family:"Reddit Sans",sans-serif}.new-client{border-color:#577579}
+@media(max-width:850px){.brand img{width:150px}.brand{padding:0}.sidebar{align-items:center}.new-client{align-self:center}.brand-sub{display:none}}
+@media print{body{font-family:"Reddit Sans",sans-serif}}

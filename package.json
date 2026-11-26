@@ -1,0 +1,16 @@
+{
+  "name": "onglobal-commerce-discovery",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Zoho CRM Leads widget with a versioned Discovery_JSON document per lead",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "schema": "node scripts/generate-schema.cjs",
+    "preview": "python3 -m http.server 8766 --bind 127.0.0.1",
+    "validate:zoho": "zet validate",
+    "pack": "python3 scripts/package.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

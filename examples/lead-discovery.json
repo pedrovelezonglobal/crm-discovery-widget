@@ -1,0 +1,166 @@
+{
+  "schema": "onglobal.ecommerce-discovery",
+  "schemaVersion": 1,
+  "questionnaireVersion": "2026-11-25",
+  "record": {
+    "module": "Leads",
+    "id": "10000000000001"
+  },
+  "revision": 1,
+  "updatedAt": "2026-11-25T18:00:00.000Z",
+  "updatedBy": {
+    "id": "10000000000009",
+    "name": "Consultor de ejemplo"
+  },
+  "discovery": {
+    "stage": "research",
+    "consultant": "Equipo OnGlobal",
+    "meetingDate": "",
+    "context": "Ejemplo ficticio: abrir B2B y ordenar la operación."
+  },
+  "answers": {
+    "model": {
+      "dimension": "business",
+      "current": {
+        "status": "known",
+        "value": "b2c"
+      },
+      "desired": {
+        "status": "known",
+        "value": "b2b_b2c"
+      },
+      "priority": "must_have",
+      "evidence": {
+        "status": "client_statement",
+        "notes": "Actual y visión declarados por la responsable comercial."
+      },
+      "updatedAt": "2026-11-25T18:00:00.000Z"
+    },
+    "inventory": {
+      "dimension": "inventory",
+      "current": {
+        "status": "known",
+        "value": "spreadsheets"
+      },
+      "desired": {
+        "status": "known",
+        "value": "erp_wms"
+      },
+      "priority": "must_have",
+      "evidence": {
+        "status": "research",
+        "notes": "Validar con almacén."
+      },
+      "updatedAt": "2026-11-25T18:00:00.000Z"
+    },
+    "erp": {
+      "dimension": "systems",
+      "current": {
+        "status": "known",
+        "value": "no"
+      },
+      "desired": {
+        "status": "known",
+        "value": "yes"
+      },
+      "priority": "explore",
+      "evidence": {
+        "status": "unverified",
+        "notes": ""
+      },
+      "updatedAt": "2026-11-25T18:00:00.000Z"
+    }
+  },
+  "summary": {
+    "applicable": 51,
+    "compared": 3,
+    "completionPercent": 6,
+    "changed": [
+      "model",
+      "inventory",
+      "erp"
+    ],
+    "mustHave": [
+      "model",
+      "inventory"
+    ],
+    "pendingValidation": [
+      "offer",
+      "markets",
+      "outcome",
+      "baseline",
+      "website",
+      "domain",
+      "platform",
+      "marketplaces",
+      "channel_strategy",
+      "catalog",
+      "content",
+      "stockmodel",
+      "discovery",
+      "login",
+      "checkout",
+      "b2b",
+      "service",
+      "billing",
+      "payment_methods",
+      "credit",
+      "invoicing",
+      "pricing",
+      "promotions",
+      "loyalty",
+      "inventory",
+      "warehouses",
+      "sync",
+      "orders",
+      "purchasing",
+      "fulfillment",
+      "returns",
+      "aftercare",
+      "erp",
+      "erp_detail",
+      "crm",
+      "integrations",
+      "data",
+      "acquisition",
+      "analytics",
+      "retention",
+      "experiments",
+      "team",
+      "access",
+      "privacy",
+      "constraints",
+      "budget",
+      "timeline",
+      "decision",
+      "mvp",
+      "next_step"
+    ],
+    "opportunities": [
+      {
+        "id": "b2b_experience",
+        "questionIds": [
+          "model"
+        ],
+        "status": "hypothesis",
+        "method": "local_rules"
+      },
+      {
+        "id": "inventory_source",
+        "questionIds": [
+          "inventory"
+        ],
+        "status": "hypothesis",
+        "method": "local_rules"
+      },
+      {
+        "id": "erp_discovery",
+        "questionIds": [
+          "erp"
+        ],
+        "status": "hypothesis",
+        "method": "local_rules"
+      }
+    ]
+  }
+}

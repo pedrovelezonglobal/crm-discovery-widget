@@ -1,0 +1,742 @@
+{
+  "version": "2026-11-25",
+  "dimensions": [
+    {
+      "id": "business",
+      "name": "Negocio y objetivos",
+      "questions": [
+        {
+          "id": "model",
+          "title": "¿A quién le vende el negocio?",
+          "help": "Distingue consumidor final, empresas y una operación mixta.",
+          "condition": null,
+          "options": [
+            {
+              "value": "b2c",
+              "label": "B2C · consumidor final"
+            },
+            {
+              "value": "b2b",
+              "label": "B2B · empresas"
+            },
+            {
+              "value": "b2b_b2c",
+              "label": "B2B + B2C"
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": "¿Qué vende y cuál es su propuesta de valor?",
+          "help": "Productos físicos, digitales o servicios; categorías, diferenciadores y razones de compra.",
+          "condition": null
+        },
+        {
+          "id": "markets",
+          "title": "¿Qué mercados y segmentos atiende?",
+          "help": "Países, idiomas, monedas y perfiles de comprador. Separa usuario, comprador y decisor.",
+          "condition": null
+        },
+        {
+          "id": "outcome",
+          "title": "¿Qué resultado de negocio necesita?",
+          "help": "Describe el problema y su costo. En la visión, define un resultado medible y un plazo.",
+          "condition": null
+        },
+        {
+          "id": "baseline",
+          "title": "¿Qué indicadores describen el negocio?",
+          "help": "Ventas, pedidos/mes, ticket promedio, margen y conversión. Anota periodo y fuente; no estimes sin evidencia.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "channels",
+      "name": "Canales y presencia",
+      "questions": [
+        {
+          "id": "website",
+          "title": "¿Tiene una tienda en línea propia?",
+          "help": "Distingue un sitio informativo de un canal que realmente procesa pedidos.",
+          "condition": null,
+          "options": [
+            {
+              "value": "none",
+              "label": "Sin sitio"
+            },
+            {
+              "value": "informational",
+              "label": "Sitio informativo"
+            },
+            {
+              "value": "ecommerce",
+              "label": "Tienda en línea"
+            }
+          ]
+        },
+        {
+          "id": "domain",
+          "title": "¿Tiene dominio y acceso a su administración?",
+          "help": "Registra quién es titular y quién puede administrar DNS; no captures contraseñas.",
+          "condition": null,
+          "options": [
+            {
+              "value": "none",
+              "label": "No tiene dominio"
+            },
+            {
+              "value": "access_pending",
+              "label": "Tiene dominio, acceso pendiente"
+            },
+            {
+              "value": "owned_accessible",
+              "label": "Tiene dominio y acceso"
+            }
+          ]
+        },
+        {
+          "id": "platform",
+          "title": "¿Qué plataforma y canales propios utiliza?",
+          "help": "Plataforma actual, redes, WhatsApp, sucursales y participación de cada canal.",
+          "condition": null
+        },
+        {
+          "id": "marketplaces",
+          "title": "¿Vende en marketplaces?",
+          "help": "Identifica si existen ventas en canales externos.",
+          "condition": null,
+          "options": [
+            {
+              "value": "none",
+              "label": "No vende"
+            },
+            {
+              "value": "amazon",
+              "label": "Amazon"
+            },
+            {
+              "value": "mercado_libre",
+              "label": "Mercado Libre"
+            },
+            {
+              "value": "amazon_mercado_libre",
+              "label": "Amazon + Mercado Libre"
+            },
+            {
+              "value": "other",
+              "label": "Otros / varios"
+            }
+          ]
+        },
+        {
+          "id": "marketplace_ops",
+          "title": "¿Cómo coordina sus marketplaces?",
+          "help": "Cuentas, catálogo, precios, stock, pedidos y quién resuelve diferencias.",
+          "condition": {
+            "id": "marketplaces",
+            "not": [
+              "No vende"
+            ]
+          }
+        },
+        {
+          "id": "channel_strategy",
+          "title": "¿Qué papel debe tener cada canal?",
+          "help": "Adquisición, rentabilidad, alcance, experiencia y conflictos entre distribuidores.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "catalog",
+      "name": "Catálogo y producto",
+      "questions": [
+        {
+          "id": "catalog",
+          "title": "¿Cómo está estructurado el catálogo?",
+          "help": "Cantidad de SKU, variantes, kits, personalización, unidades y productos relacionados.",
+          "condition": null
+        },
+        {
+          "id": "content",
+          "title": "¿Qué tan listo está el contenido de producto?",
+          "help": "Fotos, fichas, atributos, categorías, traducciones y responsable de calidad.",
+          "condition": null,
+          "options": [
+            {
+              "value": "unstructured",
+              "label": "Sin catálogo estructurado"
+            },
+            {
+              "value": "partial",
+              "label": "Información parcial"
+            },
+            {
+              "value": "maintained",
+              "label": "Catálogo completo y mantenido"
+            }
+          ]
+        },
+        {
+          "id": "stockmodel",
+          "title": "¿Cómo se produce o abastece lo que vende?",
+          "help": "Bajo demanda describe producción o entrega; no significa necesariamente suscripción.",
+          "condition": null,
+          "options": [
+            {
+              "value": "stock",
+              "label": "Inventario disponible"
+            },
+            {
+              "value": "made_to_order",
+              "label": "Fabricación bajo demanda"
+            },
+            {
+              "value": "dropshipping",
+              "label": "Dropshipping"
+            },
+            {
+              "value": "digital_services",
+              "label": "Productos digitales / servicios"
+            },
+            {
+              "value": "mixed",
+              "label": "Modelo mixto"
+            }
+          ]
+        },
+        {
+          "id": "ondemand",
+          "title": "¿Qué reglas tiene la venta bajo demanda?",
+          "help": "Plazos de fabricación, anticipos, capacidad, personalización y cancelaciones.",
+          "condition": {
+            "id": "stockmodel",
+            "in": [
+              "Fabricación bajo demanda",
+              "Modelo mixto"
+            ]
+          }
+        },
+        {
+          "id": "discovery",
+          "title": "¿Cómo encuentra y elige un producto el comprador?",
+          "help": "Búsqueda, filtros, compatibilidad, comparadores, asesoría y accesibilidad.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "name": "Compra y cuentas",
+      "questions": [
+        {
+          "id": "login",
+          "title": "¿Se requiere una cuenta para comprar?",
+          "help": "Separa el acceso a catálogo, los precios y la autorización para pagar.",
+          "condition": null,
+          "options": [
+            {
+              "value": "guest",
+              "label": "Compra sin cuenta"
+            },
+            {
+              "value": "required",
+              "label": "Cuenta obligatoria"
+            },
+            {
+              "value": "optional",
+              "label": "Invitado o cuenta opcional"
+            },
+            {
+              "value": "no_online_checkout",
+              "label": "No hay compra en línea"
+            }
+          ]
+        },
+        {
+          "id": "account",
+          "title": "¿Qué necesita hacer el cliente en su cuenta?",
+          "help": "Historial, direcciones, facturas, recompra, devoluciones y preferencias.",
+          "condition": {
+            "id": "login",
+            "in": [
+              "Cuenta obligatoria",
+              "Invitado o cuenta opcional"
+            ]
+          }
+        },
+        {
+          "id": "checkout",
+          "title": "¿Cómo es el proceso desde carrito hasta confirmación?",
+          "help": "Pasos, fricciones móviles, carritos abandonados, errores y notificaciones.",
+          "condition": null
+        },
+        {
+          "id": "b2b",
+          "title": "¿Cómo compran y se autorizan los pedidos B2B?",
+          "help": "Organizaciones, compradores, aprobadores, cotizaciones, órdenes de compra y mínimos.",
+          "condition": {
+            "id": "model",
+            "in": [
+              "B2B · empresas",
+              "B2B + B2C"
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": "¿Cómo recibe soporte el comprador?",
+          "help": "Canales, horarios, tiempos de respuesta, responsable y autoservicio.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "name": "Pagos y recurrencia",
+      "questions": [
+        {
+          "id": "billing",
+          "title": "¿Cómo se cobra la venta?",
+          "help": "Una recompra frecuente no implica cargos automáticos.",
+          "condition": null,
+          "options": [
+            {
+              "value": "one_time",
+              "label": "Compra única"
+            },
+            {
+              "value": "recurring",
+              "label": "Cargos recurrentes"
+            },
+            {
+              "value": "mixed",
+              "label": "Compra única + recurrente"
+            },
+            {
+              "value": "quote_then_pay",
+              "label": "Cotización y pago posterior"
+            }
+          ]
+        },
+        {
+          "id": "recurrence",
+          "title": "¿Cómo funciona la recurrencia?",
+          "help": "Periodicidad, consentimiento, renovaciones, pausas, cancelación, cobros fallidos y prorrateo.",
+          "condition": {
+            "id": "billing",
+            "in": [
+              "Cargos recurrentes",
+              "Compra única + recurrente"
+            ]
+          }
+        },
+        {
+          "id": "payment_methods",
+          "title": "¿Qué métodos de pago y conciliación necesita?",
+          "help": "Tarjeta, transferencia, efectivo, moneda, devoluciones, conciliación y proveedor actual.",
+          "condition": null
+        },
+        {
+          "id": "credit",
+          "title": "¿Qué condiciones de crédito o pago diferido maneja?",
+          "help": "Límites, anticipos, plazos, cuentas por cobrar y autorización.",
+          "condition": {
+            "id": "model",
+            "in": [
+              "B2B · empresas",
+              "B2B + B2C"
+            ]
+          }
+        },
+        {
+          "id": "invoicing",
+          "title": "¿Cómo gestiona facturación, impuestos y reembolsos?",
+          "help": "Países y reglas a validar con el responsable contable; datos requeridos y sistema emisor.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "Precios y descuentos",
+      "questions": [
+        {
+          "id": "pricing",
+          "title": "¿Cómo define precios y descuentos?",
+          "help": "Identifica segmentación, no solamente cupones públicos.",
+          "condition": null,
+          "options": [
+            {
+              "value": "single",
+              "label": "Precio único"
+            },
+            {
+              "value": "promotions",
+              "label": "Promociones y cupones"
+            },
+            {
+              "value": "customer_segment",
+              "label": "Precios por cliente / segmento"
+            },
+            {
+              "value": "volume",
+              "label": "Precios por volumen"
+            },
+            {
+              "value": "mixed",
+              "label": "Esquema mixto"
+            }
+          ]
+        },
+        {
+          "id": "personal_prices",
+          "title": "¿Qué reglas tienen los precios personalizados?",
+          "help": "Listas por empresa, contratos, volumen, vigencia, acumulación y aprobación.",
+          "condition": {
+            "id": "pricing",
+            "in": [
+              "Precios por cliente / segmento",
+              "Precios por volumen",
+              "Esquema mixto"
+            ]
+          }
+        },
+        {
+          "id": "promotions",
+          "title": "¿Cómo administra promociones y rentabilidad?",
+          "help": "Cupones, bundles, envío gratis, exclusiones, margen mínimo y responsable.",
+          "condition": null
+        },
+        {
+          "id": "loyalty",
+          "title": "¿Qué mecanismos de retención o lealtad utiliza?",
+          "help": "Puntos, membresías, recompra, recomendaciones y medición de rentabilidad.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "name": "Inventario y operación",
+      "questions": [
+        {
+          "id": "inventory",
+          "title": "¿Dónde controla el inventario?",
+          "help": "Señala el sistema que manda cuando dos canales muestran cantidades diferentes.",
+          "condition": null,
+          "options": [
+            {
+              "value": "unmanaged",
+              "label": "Sin control formal"
+            },
+            {
+              "value": "spreadsheets",
+              "label": "Hojas de cálculo"
+            },
+            {
+              "value": "ecommerce",
+              "label": "En la plataforma ecommerce"
+            },
+            {
+              "value": "erp_wms",
+              "label": "ERP / WMS"
+            },
+            {
+              "value": "disconnected",
+              "label": "Varios sistemas sin sincronizar"
+            },
+            {
+              "value": "not_applicable",
+              "label": "No aplica"
+            }
+          ]
+        },
+        {
+          "id": "warehouses",
+          "title": "¿Cómo distribuye y reserva el stock?",
+          "help": "Almacenes, sucursales, stock de seguridad, lotes, caducidad y reservas.",
+          "condition": {
+            "id": "inventory",
+            "not": [
+              "No aplica"
+            ]
+          }
+        },
+        {
+          "id": "sync",
+          "title": "¿Cómo sincroniza existencias entre canales?",
+          "help": "Frecuencia, sobreventa, devoluciones al stock y responsable de discrepancias.",
+          "condition": {
+            "id": "inventory",
+            "not": [
+              "No aplica"
+            ]
+          }
+        },
+        {
+          "id": "orders",
+          "title": "¿Cómo se procesa un pedido internamente?",
+          "help": "Captura, validación, picking, packing, excepciones, responsables y tiempos.",
+          "condition": null
+        },
+        {
+          "id": "purchasing",
+          "title": "¿Cómo planea compras, reposición y demanda?",
+          "help": "Proveedores, lead time, alertas, estacionalidad y capacidad de producción.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "Logística y posventa",
+      "questions": [
+        {
+          "id": "fulfillment",
+          "title": "¿Cómo entrega productos o servicios?",
+          "help": "Puede combinar varios esquemas según región y producto.",
+          "condition": null,
+          "options": [
+            {
+              "value": "own_delivery",
+              "label": "Envío propio"
+            },
+            {
+              "value": "carriers",
+              "label": "Paqueterías / agregador"
+            },
+            {
+              "value": "marketplace_fulfillment",
+              "label": "Fulfillment de marketplace"
+            },
+            {
+              "value": "pickup",
+              "label": "Recogida en tienda"
+            },
+            {
+              "value": "digital_services",
+              "label": "Entrega digital / servicio"
+            },
+            {
+              "value": "mixed",
+              "label": "Esquema mixto"
+            }
+          ]
+        },
+        {
+          "id": "shipping",
+          "title": "¿Qué reglas definen envío y entrega?",
+          "help": "Cobertura, tarifas, peso, costo real, promesa, tracking y entregas fallidas.",
+          "condition": {
+            "id": "fulfillment",
+            "not": [
+              "Entrega digital / servicio"
+            ]
+          }
+        },
+        {
+          "id": "returns",
+          "title": "¿Cómo gestiona cambios, devoluciones y garantías?",
+          "help": "Elegibilidad, autorización, costo, reembolso y reintegro a inventario.",
+          "condition": null
+        },
+        {
+          "id": "aftercare",
+          "title": "¿Cómo mide y atiende problemas de posventa?",
+          "help": "Tickets, satisfacción, causas de devolución y tiempos de resolución.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "name": "Sistemas y datos",
+      "questions": [
+        {
+          "id": "erp",
+          "title": "¿Utiliza un ERP?",
+          "help": "No supongas que tener ERP significa tener una integración disponible.",
+          "condition": null,
+          "options": [
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "yes",
+              "label": "Sí"
+            },
+            {
+              "value": "implementing",
+              "label": "En implementación"
+            }
+          ]
+        },
+        {
+          "id": "erp_detail",
+          "title": "¿Qué ERP usa y qué puede integrarse?",
+          "help": "Producto y versión, módulos, responsable, documentación, API disponible y restricciones.",
+          "condition": {
+            "id": "erp",
+            "in": [
+              "Sí",
+              "En implementación"
+            ]
+          }
+        },
+        {
+          "id": "crm",
+          "title": "¿Dónde gestiona prospectos y clientes?",
+          "help": "Herramienta, etapas, propietario del lead, deduplicación y consentimiento.",
+          "condition": null,
+          "options": [
+            {
+              "value": "none",
+              "label": "Sin CRM"
+            },
+            {
+              "value": "spreadsheets",
+              "label": "Hojas de cálculo"
+            },
+            {
+              "value": "implemented",
+              "label": "CRM implementado"
+            },
+            {
+              "value": "implementing",
+              "label": "CRM en implementación"
+            }
+          ]
+        },
+        {
+          "id": "integrations",
+          "title": "¿Qué sistemas necesitan intercambiar datos?",
+          "help": "Objetos, dirección, frecuencia, identificadores, sistema maestro y manejo de errores.",
+          "condition": null
+        },
+        {
+          "id": "data",
+          "title": "¿Qué datos deben migrarse y con qué calidad?",
+          "help": "Productos, clientes, pedidos e históricos; duplicados, limpieza, permisos y responsable.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "Marketing y medición",
+      "questions": [
+        {
+          "id": "acquisition",
+          "title": "¿Cómo consigue clientes y cuánto le cuesta?",
+          "help": "SEO, anuncios, redes, referidos, ventas directas; inversión, CAC y fuente del dato.",
+          "condition": null
+        },
+        {
+          "id": "analytics",
+          "title": "¿Qué puede medir del recorrido de compra?",
+          "help": "Eventos, embudo, atribución, consentimiento y quién interpreta los resultados.",
+          "condition": null,
+          "options": [
+            {
+              "value": "none",
+              "label": "Sin medición"
+            },
+            {
+              "value": "basic",
+              "label": "Métricas básicas"
+            },
+            {
+              "value": "funnel",
+              "label": "Embudo medido"
+            },
+            {
+              "value": "validated",
+              "label": "Medición validada y utilizada"
+            }
+          ]
+        },
+        {
+          "id": "retention",
+          "title": "¿Cómo activa la recompra y recupera clientes?",
+          "help": "Email, mensajes, segmentación, automatización y frecuencia de recompra.",
+          "condition": null
+        },
+        {
+          "id": "experiments",
+          "title": "¿Cómo decide y evalúa mejoras?",
+          "help": "Hipótesis, responsable, KPI, línea base, objetivo, periodo y criterio de éxito.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "Equipo y control",
+      "questions": [
+        {
+          "id": "team",
+          "title": "¿Quién administra cada parte del ecommerce?",
+          "help": "Catálogo, precios, pedidos, contenido, soporte, tecnología y capacidad semanal.",
+          "condition": null
+        },
+        {
+          "id": "access",
+          "title": "¿Cómo controla accesos y continuidad?",
+          "help": "Roles, altas/bajas, revisión de accesos, respaldos y recuperación; nunca credenciales.",
+          "condition": null
+        },
+        {
+          "id": "privacy",
+          "title": "¿Qué requisitos de datos, privacidad y políticas debe validar?",
+          "help": "Países, responsables, consentimientos, retención y políticas. Registrar para revisión especializada.",
+          "condition": null
+        },
+        {
+          "id": "constraints",
+          "title": "¿Qué restricciones y riesgos condicionan el proyecto?",
+          "help": "Contratos, proveedores, seguridad, accesibilidad, temporada alta y dependencias.",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Decisión y roadmap",
+      "questions": [
+        {
+          "id": "budget",
+          "title": "¿Qué inversión y capacidad operativa contempla?",
+          "help": "Rango, moneda, presupuesto aprobado vs. exploratorio, costos recurrentes y responsable.",
+          "condition": null
+        },
+        {
+          "id": "timeline",
+          "title": "¿Qué fechas y dependencias son reales?",
+          "help": "Fecha objetivo, razón de urgencia, hitos, migración y ventanas operativas.",
+          "condition": null
+        },
+        {
+          "id": "decision",
+          "title": "¿Quién decide y quién valida el proyecto?",
+          "help": "Sponsor, usuarios operativos, compras, tecnología y criterio de aprobación.",
+          "condition": null
+        },
+        {
+          "id": "mvp",
+          "title": "¿Qué debe incluir la primera fase y qué puede esperar?",
+          "help": "Separa imprescindible, siguiente fase y fuera de alcance; registra la razón.",
+          "condition": null
+        },
+        {
+          "id": "next_step",
+          "title": "¿Cuál es el siguiente compromiso concreto?",
+          "help": "Acción, responsable, fecha y evidencia esperada antes de preparar una propuesta.",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}
