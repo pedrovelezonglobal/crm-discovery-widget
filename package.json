@@ -1,6 +1,6 @@
 {
   "name": "onglobal-commerce-discovery",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Zoho CRM Leads widget with a versioned Discovery_JSON document per lead",
   "scripts": {

@@ -5,11 +5,14 @@ function exportText(){if(!session){toast('Primero crea o importa un diagnóstico
 function markExported(msg){unexported=false;updateSync();toast(msg);}
 async function copyJSON(){const text=exportText();if(text===null)return;try{await navigator.clipboard.writeText(text);}catch{const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){toast('No se pudo copiar. Usa “Descargar JSON”.');return;}}markExported('JSON copiado al portapapeles.');}
 function downloadJSON(){const text=exportText();if(text===null)return;download(`${slug(current()?.name||'cliente')}-discovery.json`,text,'application/json');markExported('JSON descargado.');}
-globalThis.submitLocal=async function(form){const v=k=>form.elements[k].value.trim();const info={company:v('name'),contact:v('contact'),email:v('email'),sector:v('sector'),website:v('website')};
+globalThis.submitLocal=async function(form){const v=k=>form.elements[k].value.trim();const info={company:v('name'),contact:v('contact'),email:v('email'),sector:form.elements.sector.value==='__other'?v('sectorOther'):v('sector'),website:v('website')};
   if(editId==='new'){const id=repository.create(info);await selectLead(id);}else{repository.updateLead(activeId,info);Object.assign(current(),{name:info.company,contact:info.contact,email:info.email,sector:info.sector,website:info.website});}
   const c=current();if(!c)return;for(const key of ['owner','meetingDate','stage','context'])c[key]=v(key);save();$('#client-dialog').close();render();};
 globalThis.openImport=function(){$('#import-form').reset();$('#import-error').textContent='';$('#import-dialog').showModal();};
-const originalShow=showDialog;showDialog=function(isNew=false){$('#dialog-title').textContent=isNew?'Nuevo diagnóstico':'Ficha del diagnóstico';originalShow(isNew);};
+/* Sector: lista de sectores de los casos de onglobal.io/casos; cualquier otro valor va en "Otro…". */
+function setSector(value){const select=$('#sector-select'),other=$('#sector-other'),known=[...select.options].some(o=>o.value&&o.value!=='__other'&&o.value===value);select.value=!value?'':known?value:'__other';other.value=known?'':value||'';other.hidden=select.value!=='__other';other.required=!other.hidden;}
+$('#sector-select').onchange=e=>{const other=$('#sector-other');other.hidden=e.target.value!=='__other';other.required=!other.hidden;if(!other.hidden)other.focus();};
+const originalShow=showDialog;showDialog=function(isNew=false){$('#dialog-title').textContent=isNew?'Nuevo diagnóstico':'Ficha del diagnóstico';originalShow(isNew);setSector(isNew?'':current()?.sector||'');};
 $('#copy-json').onclick=copyJSON;
 $('#download-json').onclick=downloadJSON;
 $('#import-json').onclick=openImport;

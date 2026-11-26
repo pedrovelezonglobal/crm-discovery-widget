@@ -8,7 +8,7 @@ Incluye las 57 preguntas y 12 dimensiones del prototipo, modo junta y resumen co
 
 Mientras se instala el widget en CRM, la app se publica en GitHub Pages desde `app/index.html`: <https://pedrovelezonglobal.github.io/crm-discovery-widget/>. En ese modo los diagnósticos se guardan **solo en el `localStorage` de ese navegador** (clave `onglobal.discovery.v1`). No hay servidor ni CRM: otro equipo, otro navegador, una ventana privada o borrar los datos del sitio no los ve o los pierde. Es un puente hasta integrar un almacenamiento formal.
 
-- **+ Nuevo diagnóstico**: captura empresa, contacto, sector, consultor y contexto. Cada cambio se guarda en el navegador a los 0.3 s (“✓ Guardado en este navegador”).
+- **+ Nuevo diagnóstico**: captura empresa, contacto, sector, consultor y contexto. El sector es un dropdown con la clasificación de [onglobal.io/casos](https://www.onglobal.io/casos/) (Agro, Alimentos y Bebidas, Autopartes, Farma & Salud, Industria, Marketplace, Mayoristas & Distribuidores, Mobiliario, Organizaciones & Gobiernos, Retail, SaaS) más “Otro…” con texto libre. Se edita en `app/index.html`. Cada cambio se guarda en el navegador a los 0.3 s (“✓ Guardado en este navegador”).
 - **Copiar JSON / Descargar JSON**: exporta el diagnóstico abierto.
 - **Exportar todos**: descarga un paquete (`onglobal.discovery-export-bundle`) con todos los diagnósticos del navegador. Úsalo como respaldo.
 - **Importar JSON**: pega o elige un export individual, un paquete o el contenido de un `Discovery_JSON`. Si el diagnóstico ya existe (mismo `record.id`), se reemplaza.
